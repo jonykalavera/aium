@@ -5,7 +5,7 @@ AI usage monitor: a Python CLI core + a GNOME Shell extension (passive outlet).
 ## Two components, one contract
 
 - **`src/aium/`** — Python core. Owns all config, secrets, history and polling.
-- **`extension/`** — GJS (GNOME Shell 50, ESM). Pure display: reads
+- **`extension/`** — GJS (GNOME Shell 50–51, ESM). Pure display: reads
   `~/.cache/aium/status.json` and renders it. **No provider CRUD, no secrets** —
   everything is done via the CLI (`aium providers|keys ...`).
 - The JSON schema in `src/aium/models.py` (`StatusFile`/`ProviderStatus`) is the
@@ -128,6 +128,11 @@ push the tag. CI (`release.yml`) checks the tag matches, builds, publishes the
 - A `St.DrawingArea` subclass **must** be registered with
   `GObject.registerClass` (else "Tried to construct an object without a GType").
 - Cairo import is **`gi://cairo` (lowercase)** on this system, not `gi://Cairo`.
+- `St.BoxLayout` has no `vertical` property in GNOME 51 (deprecated since 48):
+  use `orientation: Clutter.Orientation.VERTICAL`. Setting `vertical` throws
+  "No property vertical on StBoxLayout" and the whole `enable()` fails.
+- `metadata.json` `shell-version` must list every supported major — an
+  unlisted version is rejected as OUT OF DATE before any code runs.
 - `ui/tooltip.js` does not exist in GNOME 50; the extension ships its own
   `PanelTooltip`.
 - Panel labels need a CSS `min-width` — a crowded right box squeezes children

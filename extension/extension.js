@@ -287,7 +287,10 @@ export default class AiumExtension extends Extension {
         });
         item.reactive = !!url;
 
-        const box = new St.BoxLayout({ vertical: true, style_class: 'aium-provider' });
+        const box = new St.BoxLayout({
+            orientation: Clutter.Orientation.VERTICAL,
+            style_class: 'aium-provider',
+        });
         const row = new St.BoxLayout();
         const health = healthColor(
             provider,
